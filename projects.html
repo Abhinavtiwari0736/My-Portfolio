@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Abhinav Tiwari</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ── NAVIGATION ── -->
+    <nav>
+        <a href="index.html" class="nav-logo">AT_</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html" class="active">Projects</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <!-- ── PAGE HERO ── -->
+    <div class="page-hero">
+        <div class="badge">Built with curiosity</div>
+        <h1>My <span>Projects</span></h1>
+        <p>Things I've built while learning — from circuits to websites.</p>
+    </div>
+
+    <!-- ── PROJECTS ── -->
+    <section id="projects">
+        <div class="reveal">
+            <div class="section-label">03 — Projects</div>
+            <h2>What I've <em>Built</em></h2>
+        </div>
+        <div class="projects-grid">
+
+            <article class="project-card reveal">
+                <div class="project-number">PROJECT_01</div>
+                <h3>Electronic Earthquake Detection System</h3>
+                <p>I built a simple circuit that uses a vibration sensor to detect ground movement and trigger a buzzer/LED alert. It was my first time working with sensors and a microcontroller together. I learned a lot about reading sensor output and writing basic control logic.</p>
+                <div class="project-tags">
+                    <span class="tag">SENSORS</span>
+                    <span class="tag">MICROCONTROLLER</span>
+                    <span class="tag">CIRCUITS</span>
+                </div>
+                <a href="#" class="project-link">View Project →</a>
+            </article>
+
+            <article class="project-card reveal">
+                <div class="project-number">PROJECT_02</div>
+                <h3>Mini Electronics Circuit</h3>
+                <p>A small hands-on circuit I made using basic components — resistors, capacitors, LEDs, and a transistor. Nothing fancy, but it helped me understand how these components actually behave in a real circuit vs. what I read in textbooks.</p>
+                <div class="project-tags">
+                    <span class="tag">CIRCUITS</span>
+                    <span class="tag">HARDWARE</span>
+                </div>
+                <a href="#" class="project-link">View Project →</a>
+            </article>
+
+            <article class="project-card reveal">
+                <div class="project-number">PROJECT_03</div>
+                <h3>Personal Portfolio Website</h3>
+                <p>This website! I built it from scratch using only HTML and CSS. It took a few tries to get the layout and styling right, but I'm happy with how it turned out. It was a good way to practice what I've been learning about web development.</p>
+                <div class="project-tags">
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">UI/UX</span>
+                </div>
+                <a href="index.html" class="project-link">View Project →</a>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ── CTA ── -->
+    <section style="background: var(--surface); border-top: 1px solid var(--border); text-align: center;">
+        <div class="reveal">
+            <div class="section-label">More Coming Soon</div>
+            <h2>Want to <em>Collaborate?</em></h2>
+            <p style="color: var(--muted); font-size: 16px; margin-bottom: 32px; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.7;">
+                I'm always looking for interesting ideas to work on and people to learn from. Feel free to reach out!
+            </p>
+            <a href="contact.html" class="btn-primary">Get In Touch</a>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+        © 2026 <span>Abhinav Tiwari</span> — First Year ENTC Student
+    </footer>
+
+    <!-- ── SCROLL REVEAL SCRIPT ── -->
+    <script>
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 60);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>

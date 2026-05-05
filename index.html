@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhinav Tiwari | ENTC Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ── NAVIGATION ── -->
+    <nav>
+        <a href="index.html" class="nav-logo">AT_</a>
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <header>
+        <div class="badge">Open to Learning &amp; Collaboration</div>
+        <h1>Abhinav <span>Tiwari</span></h1>
+        <p class="subtitle">ENTC Engineering Student &nbsp;·&nbsp; First Year &nbsp;·&nbsp; Always Learning</p>
+        <div class="hero-cta">
+            <a href="projects.html" class="btn-primary">View Projects</a>
+            <a href="contact.html" class="btn-outline">Get In Touch</a>
+        </div>
+        <div class="scroll-indicator">
+            <span>EXPLORE</span>
+            <div class="scroll-line"></div>
+        </div>
+    </header>
+
+    <!-- ── QUICK LINKS ── -->
+    <section style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+        <div class="reveal" style="text-align: center; margin-bottom: 48px;">
+            <div class="section-label">Navigate</div>
+            <h2>Explore My <em>Portfolio</em></h2>
+        </div>
+        <div class="reveal" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;">
+
+            <a href="about.html" style="text-decoration: none;">
+                <div class="explore-card" style="cursor: pointer;">
+                    <div class="explore-icon">👤</div>
+                    <div class="explore-info">
+                        <h4>About Me</h4>
+                        <p>Learn who I am, my background, and the skills I'm developing as an ENTC student.</p>
+                        <span class="explore-badge">VIEW PAGE →</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="projects.html" style="text-decoration: none;">
+                <div class="explore-card" style="cursor: pointer;">
+                    <div class="explore-icon">🔧</div>
+                    <div class="explore-info">
+                        <h4>My Projects</h4>
+                        <p>Check out the electronics and web projects I've built so far in my first year.</p>
+                        <span class="explore-badge">VIEW PAGE →</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="contact.html" style="text-decoration: none;">
+                <div class="explore-card" style="cursor: pointer;">
+                    <div class="explore-icon">✉️</div>
+                    <div class="explore-info">
+                        <h4>Contact</h4>
+                        <p>Want to collaborate, share ideas, or just say hi? Reach out anytime!</p>
+                        <span class="explore-badge">VIEW PAGE →</span>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+        © 2026 <span>Abhinav Tiwari</span> — First Year ENTC Student
+    </footer>
+
+    <!-- ── SCROLL REVEAL SCRIPT ── -->
+    <script>
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 60);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>

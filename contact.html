@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Abhinav Tiwari</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ── NAVIGATION ── -->
+    <nav>
+        <a href="index.html" class="nav-logo">AT_</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html" class="active">Contact</a>
+        </div>
+    </nav>
+
+    <!-- ── PAGE HERO ── -->
+    <div class="page-hero">
+        <div class="badge">Always happy to connect</div>
+        <h1>Let's <span>Connect</span></h1>
+        <p>Reach out through any channel below, or drop me a message using the form.</p>
+    </div>
+
+    <!-- ── CONTACT ── -->
+    <section id="contact">
+        <div class="reveal">
+            <div class="section-label">05 — Contact</div>
+            <h2>Get In <em>Touch</em></h2>
+        </div>
+        <div class="contact-wrapper reveal">
+            <p>I'm always happy to connect with people — whether it's about a project idea, learning together, or just talking tech. Feel free to reach out through any of the channels below!</p>
+
+            <!-- Contact Info Links -->
+            <div class="contact-items">
+                <a class="contact-item" href="mailto:abhinav.official0736@gmail.com">
+                    <div class="contact-icon">✉️</div>
+                    <div class="contact-detail">
+                        <strong>EMAIL</strong>
+                        <span>abhinav.official0736@gmail.com</span>
+                    </div>
+                </a>
+                <a class="contact-item" href="tel:+919767117622">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-detail">
+                        <strong>PHONE</strong>
+                        <span>+91 9767117622</span>
+                    </div>
+                </a>
+                <a class="contact-item" href="https://github.com/abhinavtiwari" target="_blank" rel="noopener noreferrer">
+                    <div class="contact-icon">🐙</div>
+                    <div class="contact-detail">
+                        <strong>GITHUB</strong>
+                        <span>github.com/abhinavtiwari</span>
+                    </div>
+                </a>
+                <a class="contact-item" href="https://linkedin.com/in/abhinavtiwari" target="_blank" rel="noopener noreferrer">
+                    <div class="contact-icon">💼</div>
+                    <div class="contact-detail">
+                        <strong>LINKEDIN</strong>
+                        <span>linkedin.com/in/abhinavtiwari</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Contact Form -->
+            <form class="contact-form">
+                <h3>Send Me a Message</h3>
+
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="e.g. Riya Sharma"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Your Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="e.g. riya@example.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        placeholder="Tell me about your idea, project, or just say hi..."
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="button" class="btn-primary" onclick="handleSubmit()">
+                    Send Message 👋
+                </button>
+
+            </form>
+            <!-- End Contact Form -->
+
+        </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+        © 2026 <span>Abhinav Tiwari</span> — First Year ENTC Student
+    </footer>
+
+    <!-- ── SCRIPTS ── -->
+    <script>
+        /* Scroll reveal */
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 60);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => observer.observe(el));
+
+        /* Form submit handler */
+        function handleSubmit() {
+            const name    = document.getElementById('name').value.trim();
+            const email   = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            if (!name || !email || !message) {
+                alert('Please fill in all fields before submitting.');
+                return;
+            }
+
+            /* Simple email-format check */
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+
+            alert(`Thanks, ${name}! Your message has been received. I'll get back to you at ${email} soon. 👋`);
+
+            /* Reset fields */
+            document.getElementById('name').value    = '';
+            document.getElementById('email').value   = '';
+            document.getElementById('message').value = '';
+        }
+    </script>
+
+</body>
+</html>
